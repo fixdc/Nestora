@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog & Wishlist — NESTORA · Natural Living</title>
+
+  <!-- Google Fonts: DM Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       NESTORA DESIGN SYSTEM VARIABLES
+       ========================================= */
+    :root {
+      --nestora-green: #263B32;
+      --nestora-green-hover: #1d2e27;
+      --nestora-ivory: #F5F1E9;
+      --nestora-beige: #D8C6AE;
+      --nestora-taupe: #A58B70;
+      --nestora-white: #FFFFFF;
+      --nestora-dark: #292A26;
+      --nestora-muted: #6B6A65;
+      --nestora-border: rgba(41, 42, 38, 0.12);
+      --nestora-heart: #B84A39;
+
+      --font-heading: 'DM Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+
+      --radius-card: 10px;
+      --radius-btn: 5px;
+      --transition-smooth: all 0.25s ease;
+    }
+
+    body {
+      background-color: var(--nestora-ivory);
+      color: var(--nestora-dark);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    h1, h2, h3, h4, h5, .font-heading {
+      font-family: var(--font-heading);
+      color: var(--nestora-dark);
+      letter-spacing: -0.02em;
+    }
+
+    /* =========================================
+       NAVBAR & HEADER
+       ========================================= */
+    .navbar-nestora {
+      background-color: var(--nestora-ivory);
+      border-bottom: 1px solid var(--nestora-border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .navbar-brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--nestora-green) !important;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--nestora-dark) !important;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--nestora-taupe) !important;
+    }
+
+    .nav-icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--nestora-dark);
+      padding: 6px 8px;
+      border-radius: 6px;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .nav-icon-btn:hover, .nav-icon-btn.active {
+      background-color: rgba(38, 59, 50, 0.08);
+      color: var(--nestora-green);
+    }
+
+    /* Page Banner */
+    .catalog-header {
+      background-color: var(--nestora-beige);
+      padding: 52px 0;
+      margin-bottom: 56px;
+    }
+
+    .catalog-title {
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 700;
+      color: var(--nestora-green);
+      margin-bottom: 8px;
+    }
+
+    /* =========================================
+       BUTTONS & FORMS
+       ========================================= */
+    .btn-nestora-primary {
+      background-color: var(--nestora-green);
+      color: var(--nestora-white);
+      border: 1px solid var(--nestora-green);
+      border-radius: var(--radius-btn);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 18px;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-nestora-primary:hover {
+      background-color: var(--nestora-green-hover);
+      border-color: var(--nestora-green-hover);
+      color: var(--nestora-white);
+    }
+
+    .btn-nestora-secondary {
+      background-color: var(--nestora-taupe);
+      color: var(--nestora-white);
+      border: 1px solid var(--nestora-taupe);
+      border-radius: var(--radius-btn);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-nestora-secondary:hover {
+      background-color: #8f775e;
+      color: var(--nestora-white);
+    }
+
+    .btn-nestora-outline {
+      background-color: transparent;
+      color: var(--nestora-dark);
+      border: 1px solid var(--nestora-border);
+      border-radius: var(--radius-btn);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-nestora-outline:hover {
+      border-color: var(--nestora-green);
+      color: var(--nestora-green);
+      background-color: rgba(38, 59, 50, 0.04);
+    }
+
+    .form-control-nestora, .form-select-nestora {
+      background-color: var(--nestora-white);
+      border: 1px solid var(--nestora-border);
+      border-radius: var(--radius-btn);
+      font-size: 14px;
+      color: var(--nestora-dark);
+      padding: 10px 14px;
+      transition: var(--transition-smooth);
+    }
+
+    .form-control-nestora:focus, .form-select-nestora:focus {
+      border-color: var(--nestora-green);
+      box-shadow: 0 0 0 3px rgba(38, 59, 50, 0.1);
+    }
+
+    /* =========================================
+       SIDEBAR FILTER & CATEGORY PILLS
+       ========================================= */
+    .filter-sidebar {
+      background-color: var(--nestora-white);
+      border: 1px solid var(--nestora-border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      position: sticky;
+      top: 92px;
+    }
+
+    .filter-heading {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--nestora-green);
+    }
+
+    .form-check-input:checked {
+      background-color: var(--nestora-green);
+      border-color: var(--nestora-green);
+    }
+
+    .category-pill {
+      background-color: var(--nestora-white);
+      color: var(--nestora-dark);
+      border: 1px solid var(--nestora-border);
+      border-radius: 50px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .category-pill:hover {
+      border-color: var(--nestora-green);
+    }
+
+    .category-pill.active {
+      background-color: var(--nestora-green);
+      color: var(--nestora-white);
+      border-color: var(--nestora-green);
+    }
+
+    /* =========================================
+       PRODUCT CARD & WISHLIST HEART BUTTON
+       ========================================= */
+    .product-card {
+      background-color: var(--nestora-white);
+      border: 1px solid var(--nestora-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      transition: var(--transition-smooth);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(38, 59, 50, 0.08);
+      border-color: rgba(38, 59, 50, 0.25);
+    }
+
+    .product-img-wrapper {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background-color: #EFECE6;
+      overflow: hidden;
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img-wrapper img {
+      transform: scale(1.04);
+    }
+
+    .badge-category {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: rgba(245, 241, 233, 0.92);
+      color: var(--nestora-dark);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Floating Wishlist Heart Button */
+    .btn-wishlist-toggle {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--nestora-border);
+      color: var(--nestora-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      z-index: 2;
+    }
+
+    .btn-wishlist-toggle:hover {
+      transform: scale(1.08);
+      background-color: var(--nestora-white);
+      color: var(--nestora-heart);
+    }
+
+    .btn-wishlist-toggle.active {
+      background-color: var(--nestora-white);
+      color: var(--nestora-heart);
+      border-color: rgba(184, 74, 57, 0.3);
+    }
+
+    /* Quick View Overlay Button */
+    .btn-quick-view {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background-color: rgba(255, 255, 255, 0.95);
+      color: var(--nestora-green);
+      border: 1px solid var(--nestora-border);
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: var(--transition-smooth);
+    }
+
+    .product-card:hover .btn-quick-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-quick-view:hover {
+      background-color: var(--nestora-green);
+      color: var(--nestora-white);
+    }
+
+    @media (max-width: 767.98px) {
+      .btn-quick-view {
+        opacity: 1;
+        transform: translateY(0);
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-title {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--nestora-dark);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .product-subtitle {
+      font-size: 13px;
+      color: var(--nestora-muted);
+      margin-bottom: 12px;
+    }
+
+    .product-price {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--nestora-green);
+    }
+
+    /* =========================================
+       MODAL & FOOTER
+       ========================================= */
+    .modal-content-nestora {
+      background-color: var(--nestora-ivory);
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .quickview-img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+    }
+
+    .footer-nestora {
+      background-color: var(--nestora-green);
+      color: var(--nestora-white);
+      margin-top: 80px;
+      padding: 56px 0 36px;
+    }
+
+    .footer-divider {
+      border-color: rgba(255, 255, 255, 0.15);
+      margin: 28px 0;
+    }
+
+    .footer-link {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 14px;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-link:hover {
+      color: var(--nestora-white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-nestora">
+    <div class="container">
+      <a class="navbar-brand" href="#" onclick="switchView('catalog'); return false;">NESTORA.</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-lg-4">
+          <li class="nav-item"><a class="nav-link" href="#" onclick="switchView('catalog'); return false;">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" id="navCatalogLink" href="#" onclick="switchView('catalog'); return false;">Catalog</a></li>
+          <li class="nav-item"><a class="nav-link" id="navWishlistLink" href="#" onclick="switchView('wishlist'); return false;">Wishlist</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Journal</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <!-- Tombol Love untuk Membuka Halaman Wishlist -->
+          <button type="button" id="navWishlistBtn" class="nav-icon-btn" title="Buka Wishlist" onclick="switchView('wishlist')">
+            <i class="bi bi-heart fs-5" id="navWishlistIcon"></i>
+            <span id="wishlistBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+                  style="background-color: var(--nestora-taupe); font-size: 10px;">0</span>
+          </button>
+
+          <!-- Tombol Keranjang -->
+          <button type="button" class="nav-icon-btn" title="Keranjang Belanja">
+            <i class="bi bi-bag fs-5"></i>
+            <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+                  style="background-color: var(--nestora-green); font-size: 10px;">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       VIEW 1: PRODUCT CATALOG PAGE
+       ========================================================= -->
+  <div id="catalogView">
+    <!-- CATALOG HEADER BANNER -->
+    <header class="catalog-header">
+      <div class="container">
+        <div class="row align-items-end">
+          <div class="col-lg-7">
+            <span class="text-uppercase fw-semibold d-block mb-2" style="font-size: 12px; letter-spacing: 0.1em; color: var(--nestora-green);">
+              Natural Living Collection
+            </span>
+            <h1 class="catalog-title">Katalog Furnitur & Dekorasi</h1>
+            <p class="mb-0" style="color: var(--nestora-dark); max-width: 540px;">
+              Dirancang dengan material alami berkelanjutan untuk menghadirkan ketenangan dan kehangatan di setiap sudut ruang rumah Anda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CATALOG SECTION -->
+    <main class="container">
+      <!-- Quick Category Pills -->
+      <div class="row g-3 align-items-center mb-4">
+        <div class="col-12">
+          <div class="d-flex gap-2 overflow-auto pb-2" id="categoryPills">
+            <button class="category-pill active" data-category="All">Semua Produk</button>
+            <button class="category-pill" data-category="Living Room">Living Room</button>
+            <button class="category-pill" data-category="Dining">Dining</button>
+            <button class="category-pill" data-category="Bedroom">Bedroom</button>
+            <button class="category-pill" data-category="Lighting">Lighting</button>
+            <button class="category-pill" data-category="Decor">Decor</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- LEFT SIDEBAR: FILTER KATEGORI & HARGA -->
+        <aside class="col-lg-3">
+          <button class="btn btn-nestora-outline w-100 d-lg-none mb-3 d-flex justify-content-between align-items-center"
+                  type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse">
+            <span><i class="bi bi-sliders me-2"></i>Filter Produk</span>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+
+          <div class="collapse d-lg-block" id="filterCollapse">
+            <div class="filter-sidebar">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fw-bold font-heading" style="font-size: 18px;">Filter</span>
+                <button type="button" id="resetFilterBtn" class="btn btn-link p-0 text-decoration-none" style="font-size: 13px; color: var(--nestora-taupe);">
+                  Reset Semua
+                </button>
+              </div>
+
+              <hr style="border-color: var(--nestora-border);">
+
+              <!-- Filter Kategori -->
+              <div class="mb-4">
+                <h3 class="filter-heading">Kategori Produk</h3>
+                <div class="d-flex flex-column gap-2" id="sidebarCategories">
+                  <div class="form-check">
+                    <input class="form-check-input category-checkbox" type="checkbox" value="Living Room" id="catLiving">
+                    <label class="form-check-label" for="catLiving">Living Room</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input category-checkbox" type="checkbox" value="Dining" id="catDining">
+                    <label class="form-check-label" for="catDining">Dining</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input category-checkbox" type="checkbox" value="Bedroom" id="catBedroom">
+                    <label class="form-check-label" for="catBedroom">Bedroom</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input category-checkbox" type="checkbox" value="Lighting" id="catLighting">
+                    <label class="form-check-label" for="catLighting">Lighting</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input category-checkbox" type="checkbox" value="Decor" id="catDecor">
+                    <label class="form-check-label" for="catDecor">Decor</label>
+                  </div>
+                </div>
+              </div>
+
+              <hr style="border-color: var(--nestora-border);">
+
+              <!-- Filter Harga -->
+              <div>
+                <h3 class="filter-heading">Rentang Harga (Rp)</h3>
+                <div class="d-flex flex-column gap-2 mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input price-radio" type="radio" name="priceRange" value="all" id="priceAll" checked>
+                    <label class="form-check-label" for="priceAll">Semua Harga</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input price-radio" type="radio" name="priceRange" value="0-1500000" id="price1">
+                    <label class="form-check-label" for="price1">Di bawah Rp 1.500.000</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input price-radio" type="radio" name="priceRange" value="1500000-4000000" id="price2">
+                    <label class="form-check-label" for="price2">Rp 1.500.000 – Rp 4.000.000</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input price-radio" type="radio" name="priceRange" value="4000000-99999999" id="price3">
+                    <label class="form-check-label" for="price3">Di atas Rp 4.000.000</label>
+                  </div>
+                </div>
+
+                <div class="row g-2 align-items-center">
+                  <div class="col-6">
+                    <input type="number" id="minPriceInput" class="form-control form-control-nestora" placeholder="Min (Rp)">
+                  </div>
+                  <div class="col-6">
+                    <input type="number" id="maxPriceInput" class="form-control form-control-nestora" placeholder="Max (Rp)">
+                  </div>
+                  <div class="col-12 mt-2">
+                    <button type="button" id="applyCustomPriceBtn" class="btn btn-nestora-secondary w-100">
+                      Terapkan Harga
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT CONTENT: SEARCH, SORT & 4-COLUMN PRODUCT GRID -->
+        <section class="col-lg-9">
+          <div class="row g-3 align-items-center mb-4">
+            <div class="col-md-6">
+              <div class="position-relative">
+                <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input type="text" id="searchInput" class="form-control form-control-nestora ps-5"
+                       placeholder="Cari nama sofa, meja kayu, lampu...">
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <span id="productCountText" class="text-muted" style="font-size: 14px;">Menampilkan 8 produk</span>
+            </div>
+            <div class="col-6 col-md-3">
+              <select id="sortSelect" class="form-select form-select-nestora" aria-label="Urutkan produk">
+                <option value="featured">Urutkan: Unggulan</option>
+                <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+                <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+                <option value="name-asc">Nama: A – Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid: 4 kolom desktop, 2 kolom tablet & mobile -->
+          <div class="row row-cols-2 row-cols-md-2 row-cols-lg-4 g-3 g-md-4" id="productGrid"></div>
+
+          <!-- Empty State Catalog -->
+          <div id="emptyState" class="text-center py-5 d-none">
+            <i class="bi bi-box-seam display-5 text-muted mb-3 d-block"></i>
+            <h4 class="fw-bold">Produk tidak ditemukan</h4>
+            <p class="text-muted mb-3">Coba ubah kata kunci pencarian atau reset filter yang aktif.</p>
+            <button type="button" id="emptyResetBtn" class="btn btn-nestora-primary">Tampilkan Semua Produk</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: WISHLIST PAGE (Dibuka saat ikon Love diklik)
+       ========================================================= -->
+  <div id="wishlistView" class="d-none">
+    <header class="catalog-header">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+          <div>
+            <span class="text-uppercase fw-semibold d-block mb-2" style="font-size: 12px; letter-spacing: 0.1em; color: var(--nestora-green);">
+              Saved Items
+            </span>
+            <h1 class="catalog-title">Wishlist Saya</h1>
+            <p class="mb-0" style="color: var(--nestora-dark); max-width: 520px;">
+              Simpan inspirasi furnitur favorit Anda dan pindahkan ke keranjang kapan pun Anda siap menata ulang ruangan.
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-nestora-outline bg-white" onclick="switchView('catalog')">
+              <i class="bi bi-arrow-left me-1"></i> Kembali ke Katalog
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Bar Info Jumlah Item & Tombol Aksi -->
+      <div id="wishlistToolbar" class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom" style="border-color: var(--nestora-border) !important;">
+        <span id="wishlistCountLabel" class="fw-medium" style="font-size: 15px;">0 produk tersimpan di Wishlist</span>
+        <div class="d-flex gap-2">
+          <button type="button" id="moveAllToCartBtn" class="btn btn-nestora-primary btn-sm" onclick="addAllWishlistToCart()">
+            <i class="bi bi-bag-plus me-1"></i> Masukkan Semua ke Keranjang
+          </button>
+          <button type="button" id="clearWishlistBtn" class="btn btn-nestora-outline btn-sm" onclick="clearWishlist()">
+            Hapus Semua
+          </button>
+        </div>
+      </div>
+
+      <!-- Wishlist Product Grid: 4 kolom desktop, 3 kolom md, 2 kolom mobile -->
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4" id="wishlistGrid"></div>
+
+      <!-- Empty State Wishlist -->
+      <div id="wishlistEmptyState" class="text-center py-5 my-4 d-none">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+             style="width: 72px; height: 72px; background-color: var(--nestora-white); border: 1px solid var(--nestora-border);">
+          <i class="bi bi-heart fs-2" style="color: var(--nestora-taupe);"></i>
+        </div>
+        <h3 class="fw-bold mb-2">Wishlist Anda masih kosong</h3>
+        <p class="text-muted mx-auto mb-4" style="max-width: 420px;">
+          Klik ikon hati pada produk di katalog untuk menyimpan furnitur dan dekorasi pilihan Anda di sini.
+        </p>
+        <button type="button" class="btn btn-nestora-primary" onclick="switchView('catalog')">
+          Jelajahi Katalog Produk
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       QUICK VIEW / VIEW DETAIL MODAL
+       ========================================================= -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modal-content-nestora">
+        <div class="row g-0">
+          <div class="col-md-6 bg-light position-relative">
+            <img id="qvImage" src="" alt="Product Image" class="quickview-img">
+          </div>
+          <div class="col-md-6 p-4 p-md-5 d-flex flex-column justify-content-between position-relative">
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+
+            <div>
+              <span id="qvCategory" class="badge mb-2" style="background-color: var(--nestora-beige); color: var(--nestora-dark); font-weight: 600;">
+                Living Room
+              </span>
+              <h3 id="qvTitle" class="fw-bold mb-1" style="font-size: 24px;">Nama Produk</h3>
+              <p id="qvMaterial" class="text-muted mb-3" style="font-size: 13px;">Kayu Jati Solid & Kain Linen</p>
+              <h4 id="qvPrice" class="fw-bold mb-3" style="color: var(--nestora-green); font-size: 20px;">Rp 0</h4>
+              <p id="qvDesc" class="mb-4" style="font-size: 14px; color: var(--nestora-dark);">
+                Deskripsi produk lengkap akan tampil di sini.
+              </p>
+
+              <div class="p-3 rounded mb-4" style="background-color: var(--nestora-white); border: 1px solid var(--nestora-border); font-size: 13px;">
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="text-muted">Dimensi:</span>
+                  <span id="qvDimension" class="fw-medium">180 × 85 × 78 cm</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Ketersediaan:</span>
+                  <span class="fw-medium" style="color: var(--nestora-green);">Tersedia (Siap Kirim)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex gap-2">
+                <div class="input-group" style="width: 112px;">
+                  <button class="btn btn-nestora-outline px-2" type="button" id="qvMinusBtn">-</button>
+                  <input type="text" class="form-control form-control-nestora text-center px-1" id="qvQtyInput" value="1" readonly>
+                  <button class="btn btn-nestora-outline px-2" type="button" id="qvPlusBtn">+</button>
+                </div>
+                <button type="button" id="qvAddToCartBtn" class="btn btn-nestora-primary flex-grow-1">
+                  <i class="bi bi-bag-plus me-1"></i> Add to Cart
+                </button>
+              </div>
+              <button type="button" id="qvWishlistBtn" class="btn btn-nestora-outline w-100">
+                <i class="bi bi-heart me-1"></i> Simpan ke Wishlist
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="cartToast" class="toast align-items-center border-0 text-white" style="background-color: var(--nestora-green);" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">
+          Notifikasi aksi produk.
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-nestora">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h4 class="text-white fw-bold mb-2" style="letter-spacing: 0.04em;">NESTORA.</h4>
+          <p class="mb-0" style="color: rgba(255, 255, 255, 0.8); font-size: 14px;">
+            Furniture that feels like home.
+          </p>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <div class="d-flex gap-3">
+          <a href="#" class="footer-link" onclick="switchView('catalog'); return false;">Explore</a>
+          <span class="text-white-50">·</span>
+          <a href="#" class="footer-link">Customer Care</a>
+          <span class="text-white-50">·</span>
+          <a href="#" class="footer-link">Follow Us</a>
+        </div>
+        <div style="font-size: 13px; color: rgba(255, 255, 255, 0.7);">
+          © 2026 NESTORA
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- CATALOG & WISHLIST INTERACTIVITY SCRIPT -->
+  <script>
+    // 1. Dummy Data Produk NESTORA
+    const productsData = [
+      {
+        id: 1,
+        name: "SÖDERHAMN Linen Sofa",
+        category: "Living Room",
+        material: "Kayu Oak & Linen Organik",
+        price: 6850000,
+        dimension: "210 × 92 × 76 cm",
+        image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
+        description: "Sofa 3 dudukan berbalut kain linen natural bernapas dengan bantalan busa kepadatan tinggi yang menopang tubuh secara ergonomis."
+      },
+      {
+        id: 2,
+        name: "NORDVIKEN Oak Dining Table",
+        category: "Dining",
+        material: "Kayu Jati Solid Finishing Matte",
+        price: 4950000,
+        dimension: "180 × 90 × 75 cm",
+        image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80",
+        description: "Meja makan minimalis dengan serat kayu alami yang diperhalus. Kapasitas hingga 6 orang untuk momen makan bersama yang hangat."
+      },
+      {
+        id: 3,
+        name: "KALLAX Lounge Armchair",
+        category: "Living Room",
+        material: "Rangka Ashwood & Bouclé",
+        price: 3200000,
+        dimension: "78 × 82 × 74 cm",
+        image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80",
+        description: "Kursi santai bergaya Skandinavia dengan sandaran melengkung yang memeluk punggung dan tekstur kain bouclé yang lembut."
+      },
+      {
+        id: 4,
+        name: "MALM Minimalist Bed Frame",
+        category: "Bedroom",
+        material: "Kayu Birch Natural",
+        price: 5400000,
+        dimension: "208 × 168 × 95 cm",
+        image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
+        description: "Rangka tempat tidur ukuran Queen dengan headboard bersih dan konstruksi kokoh tanpa suara decit."
+      },
+      {
+        id: 5,
+        name: "SINNERLIG Bamboo Pendant",
+        category: "Lighting",
+        material: "Anyaman Bambu Alami",
+        price: 890000,
+        dimension: "Ø 45 × 40 cm",
+        image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+        description: "Lampu gantung anyaman tangan dari bambu pilihan yang memancarkan bayangan cahaya hangat dan menenangkan ke seluruh ruangan."
+      },
+      {
+        id: 6,
+        name: "BERGPALM Ceramic Vase Set",
+        category: "Decor",
+        material: "Tanah Liat Stoneware Matte",
+        price: 450000,
+        dimension: "Tinggi 22 cm & 16 cm",
+        image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
+        description: "Sepasang vas keramik bertekstur pasir alami, cocok untuk rangkaian bunga kering maupun aksen meja konsol."
+      },
+      {
+        id: 7,
+        name: "LISABO Ash Side Table",
+        category: "Living Room",
+        material: "Veneer Kayu Ash",
+        price: 1350000,
+        dimension: "50 × 50 × 48 cm",
+        image: "https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=800&q=80",
+        description: "Meja samping ringan dengan sudut membulat yang aman dan perakitan mudah tanpa sekrup terlihat."
+      },
+      {
+        id: 8,
+        name: "HEMNES Rattan Dining Chair",
+        category: "Dining",
+        material: "Kayu Sungkai & Rotan Alami",
+        price: 1650000,
+        dimension: "48 × 52 × 81 cm",
+        image: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80",
+        description: "Kursi makan dengan sandaran anyaman rotan tradisional yang dipadukan dengan siluet modern kontemporer."
+      }
+    ];
+
+    // Load Wishlist dari LocalStorage (Default berisi 2 item contoh agar langsung terlihat saat dibuka pertama kali)
+    const savedWishlist = JSON.parse(localStorage.getItem("nestora_wishlist"));
+    let wishlistIds = Array.isArray(savedWishlist) ? savedWishlist : [1, 5];
+
+    // State Aplikasi
+    let state = {
+      currentView: "catalog", // 'catalog' | 'wishlist'
+      search: "",
+      selectedCategories: [],
+      minPrice: 0,
+      maxPrice: Infinity,
+      sortBy: "featured",
+      cartCount: 0,
+      activeQuickViewProduct: null
+    };
+
+    const formatIDR = (number) => "Rp " + number.toLocaleString("id-ID");
+
+    // DOM References
+    const catalogView = document.getElementById("catalogView");
+    const wishlistView = document.getElementById("wishlistView");
+    const productGrid = document.getElementById("productGrid");
+    const productCountText = document.getElementById("productCountText");
+    const emptyState = document.getElementById("emptyState");
+    const wishlistGrid = document.getElementById("wishlistGrid");
+    const wishlistEmptyState = document.getElementById("wishlistEmptyState");
+    const wishlistToolbar = document.getElementById("wishlistToolbar");
+    const wishlistCountLabel = document.getElementById("wishlistCountLabel");
+    const wishlistBadge = document.getElementById("wishlistBadge");
+
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const categoryPills = document.querySelectorAll(".category-pill");
+    const categoryCheckboxes = document.querySelectorAll(".category-checkbox");
+    const priceRadios = document.querySelectorAll(".price-radio");
+    const minPriceInput = document.getElementById("minPriceInput");
+    const maxPriceInput = document.getElementById("maxPriceInput");
+
+    const qvModal = new bootstrap.Modal(document.getElementById("quickViewModal"));
+    const cartToast = new bootstrap.Toast(document.getElementById("cartToast"));
+
+    function showToast(message) {
+      document.getElementById("toastMessage").textContent = message;
+      cartToast.show();
+    }
+
+    function saveWishlist() {
+      localStorage.setItem("nestora_wishlist", JSON.stringify(wishlistIds));
+      updateWishlistBadge();
+    }
+
+    function updateWishlistBadge() {
+      wishlistBadge.textContent = wishlistIds.length;
+      const navIcon = document.getElementById("navWishlistIcon");
+      if (wishlistIds.length > 0) {
+        navIcon.classList.remove("bi-heart");
+        navIcon.classList.add("bi-heart-fill");
+        navIcon.style.color = "var(--nestora-heart)";
+      } else {
+        navIcon.classList.remove("bi-heart-fill");
+        navIcon.classList.add("bi-heart");
+        navIcon.style.color = "";
+      }
+    }
+
+    // =========================================
+    // NAVIGASI ANTAR VIEW (CATALOG <-> WISHLIST)
+    // =========================================
+    window.switchView = function (viewName) {
+      state.currentView = viewName;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      const navCatalogLink = document.getElementById("navCatalogLink");
+      const navWishlistLink = document.getElementById("navWishlistLink");
+      const navWishlistBtn = document.getElementById("navWishlistBtn");
+
+      if (viewName === "wishlist") {
+        catalogView.classList.add("d-none");
+        wishlistView.classList.remove("d-none");
+        navCatalogLink.classList.remove("active");
+        navWishlistLink.classList.add("active");
+        navWishlistBtn.classList.add("active");
+        renderWishlist();
+      } else {
+        wishlistView.classList.add("d-none");
+        catalogView.classList.remove("d-none");
+        navWishlistLink.classList.remove("active");
+        navWishlistBtn.classList.remove("active");
+        navCatalogLink.classList.add("active");
+        renderProducts();
+      }
+    };
+
+    // =========================================
+    // ADD / REMOVE WISHLIST LOGIC
+    // =========================================
+    window.toggleWishlist = function (productId) {
+      const product = productsData.find((p) => p.id === productId);
+      if (!product) return;
+
+      const index = wishlistIds.indexOf(productId);
+      if (index === -1) {
+        wishlistIds.push(productId);
+        showToast(`${product.name} disimpan ke Wishlist.`);
+      } else {
+        wishlistIds.splice(index, 1);
+        showToast(`${product.name} dihapus dari Wishlist.`);
+      }
+
+      saveWishlist();
+
+      // Perbarui tampilan aktif
+      if (state.currentView === "catalog") {
+        renderProducts();
+      } else {
+        renderWishlist();
+      }
+
+      // Update tombol di dalam Modal jika modal sedang terbuka
+      if (state.activeQuickViewProduct && state.activeQuickViewProduct.id === productId) {
+        updateModalWishlistButton(productId);
+      }
+    };
+
+    window.removeFromWishlist = function (productId) {
+      const product = productsData.find((p) => p.id === productId);
+      wishlistIds = wishlistIds.filter((id) => id !== productId);
+      saveWishlist();
+      renderWishlist();
+      if (product) showToast(`${product.name} dihapus dari Wishlist.`);
+    };
+
+    window.clearWishlist = function () {
+      wishlistIds = [];
+      saveWishlist();
+      renderWishlist();
+      showToast("Semua produk di Wishlist telah dihapus.");
+    };
+
+    window.addAllWishlistToCart = function () {
+      if (wishlistIds.length === 0) return;
+      state.cartCount += wishlistIds.length;
+      document.getElementById("cartBadge").textContent = state.cartCount;
+      showToast(`${wishlistIds.length} produk dari Wishlist ditambahkan ke keranjang.`);
+    };
+
+    // =========================================
+    // RENDER CATALOG GRID
+    // =========================================
+    function renderProducts() {
+      let filtered = productsData.filter((item) => {
+        const matchSearch =
+          item.name.toLowerCase().includes(state.search.toLowerCase()) ||
+          item.material.toLowerCase().includes(state.search.toLowerCase());
+
+        const matchCategory =
+          state.selectedCategories.length === 0 ||
+          state.selectedCategories.includes(item.category);
+
+        const matchPrice =
+          item.price >= state.minPrice && item.price <= state.maxPrice;
+
+        return matchSearch && matchCategory && matchPrice;
+      });
+
+      if (state.sortBy === "price-asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === "price-desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === "name-asc") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      productCountText.textContent = `Menampilkan ${filtered.length} produk`;
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = "";
+        emptyState.classList.remove("d-none");
+        return;
+      } else {
+        emptyState.classList.add("d-none");
+      }
+
+      productGrid.innerHTML = filtered
+        .map((product) => {
+          const isWishlisted = wishlistIds.includes(product.id);
+          return `
+            <div class="col">
+              <article class="product-card">
+                <div class="product-img-wrapper">
+                  <span class="badge-category">${product.category}</span>
+                  <button type="button"
+                          class="btn-wishlist-toggle ${isWishlisted ? "active" : ""}"
+                          title="${isWishlisted ? "Hapus dari Wishlist" : "Tambah ke Wishlist"}"
+                          onclick="toggleWishlist(${product.id})">
+                    <i class="bi ${isWishlisted ? "bi-heart-fill" : "bi-heart"}"></i>
+                  </button>
+                  <img src="${product.image}" alt="${product.name}" loading="lazy">
+                  <button type="button" class="btn-quick-view" onclick="openQuickView(${product.id})">
+                    <i class="bi bi-eye me-1"></i> Quick View
+                  </button>
+                </div>
+                <div class="product-body">
+                  <h2 class="product-title">${product.name}</h2>
+                  <p class="product-subtitle">${product.material}</p>
+                  <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                    <span class="product-price">${formatIDR(product.price)}</span>
+                    <button type="button" class="btn btn-nestora-primary btn-sm px-2 py-1"
+                            title="Add to Cart" onclick="addToCart(${product.id}, 1)">
+                      <i class="bi bi-plus-lg"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================
+    // RENDER WISHLIST GRID (3-4 KOLOM)
+    // =========================================
+    function renderWishlist() {
+      const wishlistedProducts = productsData.filter((p) => wishlistIds.includes(p.id));
+      wishlistCountLabel.textContent = `${wishlistedProducts.length} produk tersimpan di Wishlist`;
+
+      if (wishlistedProducts.length === 0) {
+        wishlistGrid.innerHTML = "";
+        wishlistToolbar.classList.add("d-none");
+        wishlistEmptyState.classList.remove("d-none");
+        return;
+      }
+
+      wishlistToolbar.classList.remove("d-none");
+      wishlistEmptyState.classList.add("d-none");
+
+      wishlistGrid.innerHTML = wishlistedProducts
+        .map(
+          (product) => `
+          <div class="col">
+            <article class="product-card">
+              <div class="product-img-wrapper">
+                <span class="badge-category">${product.category}</span>
+                <!-- Remove Wishlist Button -->
+                <button type="button"
+                        class="btn-wishlist-toggle active"
+                        title="Remove Wishlist"
+                        onclick="removeFromWishlist(${product.id})">
+                  <i class="bi bi-trash3"></i>
+                </button>
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
+                <!-- View Detail Overlay -->
+                <button type="button" class="btn-quick-view" onclick="openQuickView(${product.id})">
+                  <i class="bi bi-eye me-1"></i> View Detail
+                </button>
+              </div>
+              <div class="product-body">
+                <h2 class="product-title">${product.name}</h2>
+                <p class="product-subtitle">${product.material}</p>
+                <span class="product-price mb-3">${formatIDR(product.price)}</span>
+
+                <!-- Action Buttons: Add to Cart & View Detail -->
+                <div class="d-grid gap-2 mt-auto">
+                  <button type="button" class="btn btn-nestora-primary btn-sm" onclick="addToCart(${product.id}, 1)">
+                    <i class="bi bi-bag-plus me-1"></i> Add to Cart
+                  </button>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-nestora-outline btn-sm flex-grow-1" onclick="openQuickView(${product.id})">
+                      View Detail
+                    </button>
+                    <button type="button" class="btn btn-nestora-outline btn-sm text-danger" title="Hapus dari Wishlist" onclick="removeFromWishlist(${product.id})">
+                      <i class="bi bi-heartbreak"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================
+    // FILTER & SORTING HANDLERS
+    // =========================================
+    function syncCategoryUI() {
+      categoryCheckboxes.forEach((cb) => {
+        cb.checked = state.selectedCategories.includes(cb.value);
+      });
+      categoryPills.forEach((pill) => {
+        const cat = pill.dataset.category;
+        if (cat === "All") {
+          pill.classList.toggle("active", state.selectedCategories.length === 0);
+        } else {
+          pill.classList.toggle(
+            "active",
+            state.selectedCategories.length === 1 && state.selectedCategories[0] === cat
+          );
+        }
+      });
+    }
+
+    categoryPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const cat = pill.dataset.category;
+        state.selectedCategories = cat === "All" ? [] : [cat];
+        syncCategoryUI();
+        renderProducts();
+      });
+    });
+
+    categoryCheckboxes.forEach((cb) => {
+      cb.addEventListener("change", () => {
+        state.selectedCategories = Array.from(categoryCheckboxes)
+          .filter((item) => item.checked)
+          .map((item) => item.value);
+        syncCategoryUI();
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value.trim();
+      renderProducts();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      state.sortBy = e.target.value;
+      renderProducts();
+    });
+
+    priceRadios.forEach((radio) => {
+      radio.addEventListener("change", (e) => {
+        minPriceInput.value = "";
+        maxPriceInput.value = "";
+        if (e.target.value === "all") {
+          state.minPrice = 0;
+          state.maxPrice = Infinity;
+        } else {
+          const [min, max] = e.target.value.split("-").map(Number);
+          state.minPrice = min;
+          state.maxPrice = max;
+        }
+        renderProducts();
+      });
+    });
+
+    document.getElementById("applyCustomPriceBtn").addEventListener("click", () => {
+      priceRadios.forEach((r) => (r.checked = false));
+      state.minPrice = Number(minPriceInput.value) || 0;
+      state.maxPrice = Number(maxPriceInput.value) || Infinity;
+      renderProducts();
+    });
+
+    function resetAllFilters() {
+      state.search = "";
+      state.selectedCategories = [];
+      state.minPrice = 0;
+      state.maxPrice = Infinity;
+      state.sortBy = "featured";
+
+      searchInput.value = "";
+      sortSelect.value = "featured";
+      minPriceInput.value = "";
+      maxPriceInput.value = "";
+      document.getElementById("priceAll").checked = true;
+
+      syncCategoryUI();
+      renderProducts();
+    }
+
+    document.getElementById("resetFilterBtn").addEventListener("click", resetAllFilters);
+    document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+
+    // =========================================
+    // QUICK VIEW / VIEW DETAIL MODAL
+    // =========================================
+    function updateModalWishlistButton(productId) {
+      const btn = document.getElementById("qvWishlistBtn");
+      const isWishlisted = wishlistIds.includes(productId);
+      if (isWishlisted) {
+        btn.innerHTML = `<i class="bi bi-heart-fill text-danger me-1"></i> Tersimpan di Wishlist (Hapus)`;
+      } else {
+        btn.innerHTML = `<i class="bi bi-heart me-1"></i> Simpan ke Wishlist`;
+      }
+    }
+
+    window.openQuickView = function (productId) {
+      const product = productsData.find((p) => p.id === productId);
+      if (!product) return;
+
+      state.activeQuickViewProduct = product;
+      document.getElementById("qvImage").src = product.image;
+      document.getElementById("qvCategory").textContent = product.category;
+      document.getElementById("qvTitle").textContent = product.name;
+      document.getElementById("qvMaterial").textContent = product.material;
+      document.getElementById("qvPrice").textContent = formatIDR(product.price);
+      document.getElementById("qvDesc").textContent = product.description;
+      document.getElementById("qvDimension").textContent = product.dimension;
+      document.getElementById("qvQtyInput").value = 1;
+
+      updateModalWishlistButton(product.id);
+      qvModal.show();
+    };
+
+    document.getElementById("qvWishlistBtn").addEventListener("click", () => {
+      if (!state.activeQuickViewProduct) return;
+      toggleWishlist(state.activeQuickViewProduct.id);
+    });
+
+    document.getElementById("qvMinusBtn").addEventListener("click", () => {
+      const input = document.getElementById("qvQtyInput");
+      if (Number(input.value) > 1) input.value = Number(input.value) - 1;
+    });
+
+    document.getElementById("qvPlusBtn").addEventListener("click", () => {
+      const input = document.getElementById("qvQtyInput");
+      input.value = Number(input.value) + 1;
+    });
+
+    document.getElementById("qvAddToCartBtn").addEventListener("click", () => {
+      if (!state.activeQuickViewProduct) return;
+      const qty = Number(document.getElementById("qvQtyInput").value);
+      addToCart(state.activeQuickViewProduct.id, qty);
+      qvModal.hide();
+    });
+
+    // =========================================
+    // ADD TO CART
+    // =========================================
+    window.addToCart = function (productId, qty) {
+      const product = productsData.find((p) => p.id === productId);
+      if (!product) return;
+
+      state.cartCount += qty;
+      document.getElementById("cartBadge").textContent = state.cartCount;
+      showToast(`${qty}× ${product.name} ditambahkan ke keranjang.`);
+    };
+
+    // Initial Render
+    updateWishlistBadge();
+    renderProducts();
+  </script>
+</body>
+</html>
